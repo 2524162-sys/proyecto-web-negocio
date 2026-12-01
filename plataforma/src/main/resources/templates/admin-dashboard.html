@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Dashboard')}"></head>
+<body>
+
+<header th:replace="~{fragmentos :: menu}"></header>
+
+<main class="panel">
+    <h1>Dashboard 📊</h1>
+    <p class="centrado">Resumen de C&amp;G Beauty Studio</p>
+
+    <!-- Tarjetas de resumen -->
+    <div class="tarjetas-resumen">
+        <a class="resumen" th:href="@{/admin/citas}">
+            <strong th:text="${totalPendientes}">0</strong><span>⏳ Citas por aceptar</span>
+        </a>
+        <a class="resumen" th:href="@{/admin/citas}">
+            <strong th:text="${totalHoy}">0</strong><span>📅 Citas de hoy</span>
+        </a>
+        <a class="resumen" th:href="@{/admin/citas}">
+            <strong th:text="${totalProximas}">0</strong><span>🗓 Próximas citas</span>
+        </a>
+        <a class="resumen" th:href="@{/admin/clientas}">
+            <strong th:text="${totalClientas}">0</strong><span>👩 Clientas</span>
+        </a>
+        <a class="resumen" th:href="@{/admin/clientas}">
+            <strong th:text="${conPremio}">0</strong><span>🎁 Premios pendientes</span>
+        </a>
+        <a class="resumen" th:href="@{/admin/servicios}">
+            <strong th:text="${totalTrabajos}">0</strong><span>💅 Trabajos</span>
+        </a>
+        <div class="resumen dinero">
+            <strong>₡<span th:text="${#numbers.formatInteger(ingresosMes, 1, 'POINT')}">0</span></strong>
+            <span>💰 Ingresos estimados del mes</span>
+        </div>
+    </div>
+
+    <!-- Accesos rápidos -->
+    <div class="accesos">
+        <a class="boton" th:href="@{/admin/citas/nueva}">＋ Nueva cita</a>
+        <a class="boton" th:href="@{/admin/clientas/nueva}">＋ Nueva clienta</a>
+        <a class="boton" th:href="@{/admin/servicios/nuevo}">＋ Nuevo trabajo</a>
+    </div>
+
+    <!-- Citas de hoy -->
+    <h2 class="titulo-seccion">📅 Citas de hoy</h2>
+    <p class="vacio" th:if="${#lists.isEmpty(citasHoy)}">No tienes citas aceptadas para hoy ♡</p>
+    <ul class="historial" th:unless="${#lists.isEmpty(citasHoy)}">
+        <li th:each="c : ${citasHoy}">
+            <strong th:text="${#temporals.format(c.fechaHora, 'h:mm a')}">3:00 p. m.</strong> ·
+            <span th:text="${c.clienta.nombre}">Ana</span> ·
+            <span th:text="${c.servicioNombre}">Trabajo</span>
+        </li>
+    </ul>
+
+    <!-- Por aceptar -->
+    <h2 class="titulo-seccion">⏳ Por aceptar</h2>
+    <p class="vacio" th:if="${#lists.isEmpty(pendientes)}">No hay citas por aceptar ♡</p>
+    <ul class="historial" th:unless="${#lists.isEmpty(pendientes)}">
+        <li th:each="c : ${pendientes}">
+            <span class="fecha-corta" th:text="${#temporals.format(c.fechaHora, 'EEE d MMM, h:mm a')}">Fecha</span> ·
+            <strong th:text="${c.clienta.nombre}">Ana</strong> ·
+            <span th:text="${c.servicioNombre}">Trabajo</span>
+        </li>
+    </ul>
+    <p class="centrado" th:unless="${#lists.isEmpty(pendientes)}">
+        <a class="boton-chico" th:href="@{/admin/citas}">Ver todas las citas →</a>
+    </p>
+</main>
+
+<div th:replace="~{fragmentos :: pie}"></div>
+
+</body>
+</html>

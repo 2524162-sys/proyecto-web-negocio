@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Servicios')}"></head>
+<body>
+
+<header th:replace="~{fragmentos :: menu}"></header>
+
+<main class="catalogo">
+    <h1>Nuestros trabajos 💅</h1>
+    <p class="subtitulo">Diseños hechos con amor y detalle ♡</p>
+
+    <p th:if="${#lists.isEmpty(servicios)}" class="vacio">Muy pronto verás aquí nuestros trabajos ♡</p>
+
+    <div class="grid-servicios">
+        <article class="servicio" th:each="s : ${servicios}">
+            <img th:if="${s.imagen}" th:src="@{/fotos/{f}(f=${s.imagen})}" th:alt="${s.nombre}">
+            <div th:unless="${s.imagen}" class="sin-foto">🎀</div>
+
+            <div class="servicio-info">
+                <span class="categoria" th:text="${s.categoria}">Uñas</span>
+                <h3 th:text="${s.nombre}">Uñas acrílicas</h3>
+                <p class="precio">Desde ₡<span th:text="${#numbers.formatInteger(s.precio, 1, 'POINT')}">10.000</span></p>
+                <p class="duracion" th:if="${s.duracionMinutos}">⏱ Aprox. <span th:text="${s.duracionMinutos}">90</span> min</p>
+                <p class="descripcion" th:if="${s.descripcion}" th:text="${s.descripcion}">Descripción</p>
+                <details th:if="${s.cuidados}">
+                    <summary>Cuidados después de tu cita</summary>
+                    <p th:text="${s.cuidados}">Cuidados</p>
+                </details>
+                <a class="boton-chico reservar-este" th:href="@{/reservar(servicio=${s.id})}">Reservar este ♡</a>
+            </div>
+        </article>
+    </div>
+</main>
+
+<div th:replace="~{fragmentos :: pie}"></div>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Mi tarjeta')}"></head>
+<body>
+
+<header th:replace="~{fragmentos :: menu}"></header>
+
+<main>
+    <section class="tarjeta">
+        <h2 th:text="'Hola, ' + ${usuario.nombre} + ' ♡'">Hola ♡</h2>
+        <p>Tu tarjeta de fidelidad</p>
+
+        <div class="sellos">
+            <span th:each="i : ${#numbers.sequence(1, 8)}"
+                  th:class="${i <= usuario.sellos} ? 'sello lleno' : ((${i} == 4 or ${i} == 8) ? 'sello premio' : 'sello')"
+                  th:text="${i <= usuario.sellos} ? '🩷' : (${i} == 4 ? '35%' : (${i} == 8 ? '50%' : ''))">
+            </span>
+        </div>
+
+        <p class="contador"><strong th:text="${usuario.sellos}">0</strong> / 8 sellos</p>
+
+        <div class="premio-caja" th:if="${premio != null}">
+            <p th:text="${mensaje}">¡Premio!</p>
+            <p class="premio-grande" th:text="${premio} + ' DE DESCUENTO'">35% DE DESCUENTO</p>
+            <p class="nota">Muéstrale esta pantalla a C&amp;G en tu próxima cita para usarlo.</p>
+        </div>
+        <p th:if="${premio == null}" th:text="${mensaje}">Te faltan sellos</p>
+    </section>
+</main>
+
+<div th:replace="~{fragmentos :: pie}"></div>
+
+</body>
+</html>

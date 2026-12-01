@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Clienta')}"></head>
+<body>
+
+<header th:replace="~{fragmentos :: menu}"></header>
+
+<main>
+    <section class="caja-form ancha">
+        <h1 th:text="${usuario.id == null} ? 'Nueva clienta' : 'Editar clienta'">Nueva clienta</h1>
+
+        <form th:action="@{/admin/clientas/guardar}" th:object="${usuario}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <label>Nombre
+                <input type="text" th:field="*{nombre}">
+                <small class="error" th:errors="*{nombre}"></small>
+            </label>
+
+            <div class="fila">
+                <label>Teléfono
+                    <input type="tel" th:field="*{telefono}">
+                    <small class="error" th:errors="*{telefono}"></small>
+                </label>
+                <label>Correo
+                    <input type="email" th:field="*{email}">
+                    <small class="error" th:errors="*{email}"></small>
+                </label>
+            </div>
+
+            <label>Contraseña
+                <input type="password" th:field="*{password}" autocomplete="new-password">
+                <small th:if="${usuario.id != null}">Déjala vacía para no cambiarla.</small>
+                <small th:if="${usuario.id == null}">La clienta podrá entrar con esta contraseña.</small>
+                <small class="error" th:errors="*{password}"></small>
+            </label>
+
+            <div class="fila">
+                <label>Sellos (0 a 8)
+                    <input type="number" min="0" max="8" th:field="*{sellos}">
+                    <small class="error" th:errors="*{sellos}"></small>
+                </label>
+                <label class="casilla">
+                    <input type="checkbox" th:field="*{premio35Usado}">
+                    Ya usó su 35%
+                </label>
+            </div>
+
+            <button type="submit" class="boton">Guardar ♡</button>
+        </form>
+
+        <p class="nota"><a th:href="@{/admin/clientas}">← Volver a clientas</a></p>
+    </section>
+</main>
+
+<div th:replace="~{fragmentos :: pie}"></div>
+
+</body>
+</html>

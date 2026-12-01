@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Citas')}"></head>
+<body>
+
+<header th:replace="~{fragmentos :: menu}"></header>
+
+<main class="panel">
+    <h1>Citas</h1>
+
+    <p class="aviso exito" th:if="${aviso}" th:text="${aviso}">Listo</p>
+
+    <p class="centrado">
+        <a class="boton" th:href="@{/admin/citas/nueva}">＋ Nueva cita</a>
+    </p>
+
+    <!-- ===== Por aceptar ===== -->
+    <h2 class="titulo-seccion">⏳ Por aceptar (<span th:text="${#lists.size(pendientes)}">0</span>)</h2>
+    <p class="vacio" th:if="${#lists.isEmpty(pendientes)}">No hay citas por aceptar ♡</p>
+    <div class="lista-citas">
+        <article class="cita" th:each="c : ${pendientes}">
+            <h3 th:text="${c.clienta.nombre}">Ana</h3>
+            <p>📱 <span th:text="${c.clienta.telefono}">8888-8888</span></p>
+            <p><strong th:text="${c.servicioNombre}">Trabajo</strong></p>
+            <p class="fecha" th:text="${#temporals.format(c.fechaHora, 'EEEE d ''de'' MMMM, h:mm a')}">Fecha</p>
+            <p th:if="${c.nota}" class="nota-cita" th:text="'“' + ${c.nota} + '”'">Nota</p>
+            <div class="acciones">
+                <form th:action="@{/admin/citas/{id}/aceptar(id=${c.id})}" method="post">
+                    <button type="submit" class="boton-chico">✅ Aceptar</button>
+                </form>
+                <form th:action="@{/admin/citas/{id}/rechazar(id=${c.id})}" method="post"
+                      onsubmit="return confirm('¿Rechazar esta cita?')">
+                    <button type="submit" class="boton-texto">Rechazar</button>
+                </form>
+            </div>
+            <div class="acciones crud">
+                <a class="boton-texto" th:href="@{/admin/citas/{id}/editar(id=${c.id})}">✏️ Editar</a>
+                <form th:action="@{/admin/citas/{id}/borrar(id=${c.id})}" method="post"
+                      onsubmit="return confirm('¿Borrar esta cita? No se puede deshacer.')">
+                    <button type="submit" class="boton-texto peligro">🗑 Borrar</button>
+                </form>
+            </div>
+        </article>
+    </div>
+
+    <!-- ===== Próximas aceptadas ===== -->
+    <h2 class="titulo-seccion">📅 Próximas citas (<span th:text="${#lists.size(proximas)}">0</span>)</h2>
+    <p class="vacio" th:if="${#lists.isEmpty(proximas)}">No tienes citas próximas</p>
+    <div class="lista-citas">
+        <article class="cita confirmada" th:each="c : ${proximas}">
+            <p class="fecha" th:text="${#temporals.format(c.fechaHora, 'EEEE d ''de'' MMMM, h:mm a')}">Fecha</p>
+            <h3 th:text="${c.clienta.nombre}">Ana</h3>
+            <p>📱 <span th:text="${c.clienta.telefono}">8888-8888</span></p>
+            <p><strong th:text="${c.servicioNombre}">Trabajo</strong></p>
+            <p th:if="${c.nota}" class="nota-cita" th:text="'“' + ${c.nota} + '”'">Nota</p>
+            <div class="acciones crud">
+                <a class="boton-texto" th:href="@{/admin/citas/{id}/editar(id=${c.id})}">✏️ Editar</a>
+                <form th:action="@{/admin/citas/{id}/rechazar(id=${c.id})}" method="post"
+                      onsubmit="return confirm('¿Cancelar esta cita aceptada?')">
+                    <button type="submit" class="boton-texto">Cancelar cita</button>
+                </form>
+                <form th:action="@{/admin/citas/{id}/borrar(id=${c.id})}" method="post"
+                      onsubmit="return confirm('¿Borrar esta cita? No se puede deshacer.')">
+                    <button type="submit" class="boton-texto peligro">🗑 Borrar</button>
+                </form>
+            </div>
+        </article>
+    </div>
+
+    <!-- ===== Historial ===== -->
+    <h2 class="titulo-seccion">🗂 Historial</h2>
+    <p class="vacio" th:if="${#lists.isEmpty(historial)}">Todavía no hay historial</p>
+    <ul class="historial">
+        <li th:each="c : ${historial}">
+            <span th:text="${#temporals.format(c.fechaHora, 'd MMM yyyy, h:mm a')}">Fecha</span> ·
+            <strong th:text="${c.clienta.nombre}">Ana</strong> ·
+            <span th:text="${c.servicioNombre}">Trabajo</span> ·
+            <span class="estado" th:classappend="${#strings.toLowerCase(c.estado)}" th:text="${#strings.capitalize(#strings.toLowerCase(c.estado))}">Estado</span>
+            <span class="acciones-linea">
+                <a class="boton-texto" th:href="@{/admin/citas/{id}/editar(id=${c.id})}">✏️</a>
+                <form th:action="@{/admin/citas/{id}/borrar(id=${c.id})}" method="post"
+                      onsubmit="return confirm('¿Borrar esta cita? No se puede deshacer.')">
+                    <button type="submit" class="boton-texto peligro" title="Borrar">🗑</button>
+                </form>
+            </span>
+        </li>
+    </ul>
+</main>
+
+<div th:replace="~{fragmentos :: pie}"></div>
+
+</body>
+</html>

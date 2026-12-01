@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Crear cuenta')}"></head>
+<body>
+
+<header th:replace="~{fragmentos :: menu}"></header>
+
+<main>
+    <section class="caja-form">
+        <h1>🎀 Crea tu tarjeta</h1>
+        <p>Regístrate y empieza a juntar sellos ♡</p>
+
+        <form th:action="@{/registro}" th:object="${usuario}" method="post">
+            <label>Nombre
+                <input type="text" th:field="*{nombre}">
+                <small class="error" th:errors="*{nombre}"></small>
+            </label>
+            <label>Teléfono
+                <input type="tel" th:field="*{telefono}">
+                <small class="error" th:errors="*{telefono}"></small>
+            </label>
+            <label>Correo
+                <input type="email" th:field="*{email}">
+                <small class="error" th:errors="*{email}"></small>
+            </label>
+            <label>Contraseña
+                <input type="password" th:field="*{password}">
+                <small class="error" th:errors="*{password}"></small>
+            </label>
+            <button type="submit" class="boton">Crear mi tarjeta ♡</button>
+        </form>
+
+        <p class="nota">¿Ya tienes cuenta? <a th:href="@{/login}">Inicia sesión</a></p>
+    </section>
+</main>
+
+<div th:replace="~{fragmentos :: pie}"></div>
+
+</body>
+</html>

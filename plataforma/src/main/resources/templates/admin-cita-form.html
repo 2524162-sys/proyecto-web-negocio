@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Cita')}"></head>
+<body>
+
+<header th:replace="~{fragmentos :: menu}"></header>
+
+<main>
+    <section class="caja-form ancha">
+        <h1 th:text="${id == null} ? 'Nueva cita' : 'Editar cita'">Nueva cita</h1>
+
+        <p class="aviso error" th:if="${error}" th:text="${error}">Error</p>
+
+        <p class="vacio" th:if="${#lists.isEmpty(clientas)}">
+            Primero necesitas al menos una clienta. <a th:href="@{/admin/clientas/nueva}">Crear clienta</a>
+        </p>
+
+        <form th:unless="${#lists.isEmpty(clientas)}" th:action="@{/admin/citas/guardar}" method="post">
+            <input type="hidden" name="id" th:value="${id}">
+
+            <label>Clienta
+                <select name="clientaId" required>
+                    <option value="">Elige una clienta…</option>
+                    <option th:each="u : ${clientas}" th:value="${u.id}" th:selected="${u.id == clientaId}"
+                            th:text="${u.nombre} + ' — ' + ${u.telefono}">Ana</option>
+                </select>
+            </label>
+
+            <label>Trabajo
+                <select name="servicioId" th:required="${id == null}">
+                    <option value="" th:text="${servicioActual != null} ? 'Mantener: ' + ${servicioActual} : 'Elige un trabajo…'">Elige un trabajo…</option>
+                    <option th:each="s : ${servicios}" th:value="${s.id}" th:selected="${s.id == servicioId}"
+                            th:text="${s.nombre} + ' — desde ₡' + ${#numbers.formatInteger(s.precio, 1, 'POINT')}">Trabajo</option>
+                </select>
+            </label>
+
+            <div class="fila">
+                <label>Fecha y hora
+                    <input type="datetime-local" name="fechaHora" required
+                           th:value="${fechaHora != null} ? ${#temporals.format(fechaHora, 'yyyy-MM-dd''T''HH:mm')} : ''">
+                </label>
+                <label>Estado
+                    <select name="estado">
+                        <option th:each="e : ${estados}" th:value="${e}" th:selected="${e == estado}"
+                                th:text="${e == 'PENDIENTE'} ? '⏳ Pendiente' : (${e == 'CONFIRMADA'} ? '✅ Aceptada' : (${e == 'RECHAZADA'} ? '❌ Rechazada' : 'Cancelada'))">Estado</option>
+                    </select>
+                </label>
+            </div>
+
+            <label>Nota (opcional)
+                <textarea name="nota" rows="3" th:text="${nota}"></textarea>
+            </label>
+
+            <button type="submit" class="boton">Guardar ♡</button>
+        </form>
+
+        <p class="nota"><a th:href="@{/admin/citas}">← Volver a citas</a></p>
+    </section>
+</main>
+
+<div th:replace="~{fragmentos :: pie}"></div>
+
+</body>
+</html>

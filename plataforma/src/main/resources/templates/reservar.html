@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Reservar')}"></head>
+<body>
+
+<header th:replace="~{fragmentos :: menu}"></header>
+
+<main>
+    <section class="caja-form ancha">
+        <h1>📅 Reserva tu cita</h1>
+        <p>Elige tu trabajo y el día que prefieras. Te confirmaremos tu cita pronto ♡</p>
+
+        <p class="aviso error" th:if="${error}" th:text="${error}">Error</p>
+
+        <p class="vacio" th:if="${#lists.isEmpty(servicios)}">Todavía no hay trabajos disponibles para reservar ♡</p>
+
+        <form th:unless="${#lists.isEmpty(servicios)}" th:action="@{/reservar}" method="post">
+            <label>¿Qué trabajo quieres?
+                <select name="servicioId" required>
+                    <option value="">Elige un trabajo…</option>
+                    <option th:each="s : ${servicios}"
+                            th:value="${s.id}"
+                            th:selected="${s.id == servicioElegido}"
+                            th:text="${s.nombre} + ' — desde ₡' + ${#numbers.formatInteger(s.precio, 1, 'POINT')}">Trabajo</option>
+                </select>
+            </label>
+
+            <label>Fecha y hora
+                <input type="datetime-local" name="fechaHora" required
+                       th:min="${#temporals.format(#temporals.createNow(), 'yyyy-MM-dd''T''HH:mm')}"
+                       th:value="${fechaHora != null} ? ${#temporals.format(fechaHora, 'yyyy-MM-dd''T''HH:mm')} : ''">
+            </label>
+
+            <label>Nota (opcional)
+                <textarea name="nota" rows="3" th:text="${nota}"
+                          placeholder="Ej: quiero un diseño con moñitos rosas 🎀"></textarea>
+            </label>
+
+            <button type="submit" class="boton">Pedir mi cita ♡</button>
+        </form>
+    </section>
+</main>
+
+<div th:replace="~{fragmentos :: pie}"></div>
+
+</body>
+</html>

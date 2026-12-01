@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Mis citas')}"></head>
+<body>
+
+<header th:replace="~{fragmentos :: menu}"></header>
+
+<main class="panel">
+    <h1>Mis citas</h1>
+
+    <p class="aviso exito" th:if="${aviso}" th:text="${aviso}">Listo</p>
+
+    <p class="centrado">
+        <a class="boton" th:href="@{/reservar}">＋ Pedir otra cita</a>
+    </p>
+
+    <p class="vacio" th:if="${#lists.isEmpty(citas)}">Todavía no tienes citas ♡</p>
+
+    <div class="lista-citas">
+        <article class="cita" th:each="c : ${citas}">
+            <span class="estado" th:classappend="${#strings.toLowerCase(c.estado)}"
+                  th:text="${c.estado == 'PENDIENTE'} ? '⏳ Pendiente'
+                         : (${c.estado == 'CONFIRMADA'} ? '✅ Aceptada'
+                         : (${c.estado == 'RECHAZADA'} ? '❌ No disponible' : 'Cancelada'))">Pendiente</span>
+            <h3 th:text="${c.servicioNombre}">Trabajo</h3>
+            <p class="fecha" th:text="${#temporals.format(c.fechaHora, 'EEEE d ''de'' MMMM, h:mm a')}">Fecha</p>
+            <p th:if="${c.nota}" class="nota-cita" th:text="'“' + ${c.nota} + '”'">Nota</p>
+
+            <form th:if="${c.cancelable}" th:action="@{/mis-citas/{id}/cancelar(id=${c.id})}" method="post"
+                  onsubmit="return confirm('¿Seguro que quieres cancelar esta cita?')">
+                <button type="submit" class="boton-texto">Cancelar cita</button>
+            </form>
+        </article>
+    </div>
+</main>
+
+<div th:replace="~{fragmentos :: pie}"></div>
+
+</body>
+</html>

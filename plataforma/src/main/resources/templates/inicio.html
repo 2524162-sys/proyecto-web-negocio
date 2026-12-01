@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Inicio')}"></head>
+<body>
+
+<header th:replace="~{fragmentos :: menu}"></header>
+
+<main>
+    <section class="portada">
+        <img class="logo-grande" th:src="@{/img/logo.jpeg}" alt="Logo C&amp;G Beauty Studio">
+        <h1>C&amp;G Beauty Studio</h1>
+        <p class="subtitulo">Tu momento de belleza, con amor y detalle.</p>
+        <div class="botones">
+            <a class="boton" th:href="@{/reservar}">Reservar una cita</a>
+            <a class="boton boton-borde" th:href="@{/servicios}">Ver servicios</a>
+        </div>
+    </section>
+
+    <section class="tarjeta">
+        <h2>Tarjeta de fidelidad</h2>
+        <p>Junta 8 sellos y gana premios ♡</p>
+        <div class="sellos">
+            <span class="sello lleno">🩷</span>
+            <span class="sello lleno">🩷</span>
+            <span class="sello lleno">🩷</span>
+            <span class="sello premio">35%</span>
+            <span class="sello"></span>
+            <span class="sello"></span>
+            <span class="sello"></span>
+            <span class="sello premio">50%</span>
+        </div>
+        <p class="nota">En el sello 4 obtienes 35% de descuento y en el sello 8, ¡50%!</p>
+        <a class="boton" th:href="@{/registro}" th:unless="${conSesion}">Crear mi tarjeta ♡</a>
+        <a class="boton" th:href="@{/mi-tarjeta}" th:if="${conSesion}">Ver mi tarjeta ♡</a>
+    </section>
+</main>
+
+<div th:replace="~{fragmentos :: pie}"></div>
+
+</body>
+</html>

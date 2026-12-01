@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Trabajo')}"></head>
+<body>
+
+<header th:replace="~{fragmentos :: menu}"></header>
+
+<main>
+    <section class="caja-form ancha">
+        <h1 th:text="${servicio.id == null} ? 'Nuevo trabajo' : 'Editar trabajo'">Nuevo trabajo</h1>
+
+        <form th:action="@{/admin/servicios/guardar}" th:object="${servicio}"
+              method="post" enctype="multipart/form-data">
+            <input type="hidden" th:field="*{id}">
+
+            <label>Nombre del trabajo
+                <input type="text" th:field="*{nombre}" placeholder="Ej: Uñas acrílicas coquette">
+                <small class="error" th:errors="*{nombre}"></small>
+            </label>
+
+            <label>Categoría
+                <input type="text" th:field="*{categoria}" list="categorias" placeholder="Ej: Uñas">
+                <datalist id="categorias">
+                    <option value="Uñas"></option>
+                    <option value="Pestañas"></option>
+                    <option value="Cejas"></option>
+                    <option value="Pies"></option>
+                </datalist>
+                <small class="error" th:errors="*{categoria}"></small>
+            </label>
+
+            <div class="fila">
+                <label>Precio inicial (₡)
+                    <input type="number" min="0" step="500" th:field="*{precio}" placeholder="Ej: 12000">
+                    <small class="error" th:errors="*{precio}"></small>
+                </label>
+                <label>Duración (minutos)
+                    <input type="number" min="0" step="5" th:field="*{duracionMinutos}" placeholder="Ej: 90">
+                    <small class="error" th:errors="*{duracionMinutos}"></small>
+                </label>
+            </div>
+
+            <label>Descripción
+                <textarea rows="3" th:field="*{descripcion}" placeholder="¿Qué incluye este trabajo?"></textarea>
+            </label>
+
+            <label>Cuidados posteriores
+                <textarea rows="3" th:field="*{cuidados}" placeholder="Ej: No mojar en 24 horas..."></textarea>
+            </label>
+
+            <label>Foto del diseño
+                <img class="foto-actual" th:if="*{imagen}" th:src="@{/fotos/{f}(f=*{imagen})}" alt="Foto actual">
+                <input type="file" name="foto" accept="image/*">
+                <small th:if="*{imagen}">Si no eliges otra foto, se queda la actual.</small>
+                <small class="error" th:errors="*{imagen}"></small>
+            </label>
+
+            <button type="submit" class="boton">Guardar ♡</button>
+        </form>
+
+        <p class="nota"><a th:href="@{/admin/servicios}">← Volver a trabajos</a></p>
+    </section>
+</main>
+
+<div th:replace="~{fragmentos :: pie}"></div>
+
+</body>
+</html>

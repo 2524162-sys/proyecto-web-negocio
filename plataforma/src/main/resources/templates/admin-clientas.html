@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Clientas')}"></head>
+<body>
+
+<header th:replace="~{fragmentos :: menu}"></header>
+
+<main class="panel">
+    <h1>Clientas</h1>
+
+    <!-- Contadores -->
+    <div class="contadores">
+        <div class="contador-caja">
+            <strong th:text="${totalClientas}">0</strong>
+            <span>clientas</span>
+        </div>
+        <div class="contador-caja">
+            <strong th:text="${conPremio}">0</strong>
+            <span>con premio pendiente 🎁</span>
+        </div>
+    </div>
+
+    <p class="aviso exito" th:if="${aviso}" th:text="${aviso}">Listo</p>
+
+    <p class="centrado">
+        <a class="boton" th:href="@{/admin/clientas/nueva}">＋ Nueva clienta</a>
+    </p>
+
+    <!-- Buscador -->
+    <form class="buscador" th:action="@{/admin/clientas}" method="get">
+        <input type="search" name="buscar" th:value="${buscar}" placeholder="Buscar por nombre, teléfono o correo">
+        <button type="submit" class="boton-chico">Buscar</button>
+        <a th:if="${buscar}" th:href="@{/admin/clientas}">Ver todas</a>
+    </form>
+
+    <p th:if="${#lists.isEmpty(clientas)}" class="vacio">No hay clientas ♡</p>
+
+    <!-- Lista de clientas -->
+    <div class="lista-clientas">
+        <article class="clienta" th:each="c : ${clientas}">
+            <div class="clienta-datos">
+                <h3 th:text="${c.nombre}">Ana</h3>
+                <p>📱 <span th:text="${c.telefono}">8888-8888</span></p>
+                <p class="correo" th:text="${c.email}">ana@correo.com</p>
+            </div>
+
+            <div class="mini-sellos">
+                <span th:each="i : ${#numbers.sequence(1, 8)}"
+                      th:class="${i <= c.sellos} ? 'mini lleno' : 'mini'"></span>
+                <strong th:text="${c.sellos} + '/8'">0/8</strong>
+            </div>
+
+            <p class="etiqueta" th:if="${c.sellos >= 8}">🎁 Tiene 50% disponible</p>
+            <p class="etiqueta" th:if="${c.sellos >= 4 and c.sellos < 8 and !c.premio35Usado}">🎁 Tiene 35% disponible</p>
+            <p class="etiqueta usado" th:if="${c.sellos >= 4 and c.premio35Usado}">35% ya usado</p>
+
+            <div class="acciones">
+                <form th:action="@{/admin/clientas/{id}/sello(id=${c.id})}" method="post">
+                    <button type="submit" class="boton-chico" th:disabled="${c.sellos >= 8}">＋ Agregar sello</button>
+                </form>
+                <form th:if="${c.sellos >= 4 and c.sellos < 8 and !c.premio35Usado}"
+                      th:action="@{/admin/clientas/{id}/usar-35(id=${c.id})}" method="post"
+                      onsubmit="return confirm('¿Marcar el 35% como usado?')">
+                    <button type="submit" class="boton-chico premio">Usar 35%</button>
+                </form>
+                <form th:if="${c.sellos >= 8}"
+                      th:action="@{/admin/clientas/{id}/usar-50(id=${c.id})}" method="post"
+                      onsubmit="return confirm('¿Marcar el 50% como usado? La tarjeta volverá a 0.')">
+                    <button type="submit" class="boton-chico premio">Usar 50%</button>
+                </form>
+                <form th:if="${c.sellos > 0}"
+                      th:action="@{/admin/clientas/{id}/quitar-sello(id=${c.id})}" method="post"
+                      onsubmit="return confirm('¿Quitar un sello?')">
+                    <button type="submit" class="boton-texto">− quitar sello</button>
+                </form>
+            </div>
+
+            <div class="acciones crud">
+                <a class="boton-texto" th:href="@{/admin/clientas/{id}/editar(id=${c.id})}">✏️ Editar</a>
+                <form th:action="@{/admin/clientas/{id}/borrar(id=${c.id})}" method="post"
+                      onsubmit="return confirm('¿Borrar a esta clienta y todas sus citas? No se puede deshacer.')">
+                    <button type="submit" class="boton-texto peligro">🗑 Borrar</button>
+                </form>
+            </div>
+        </article>
+    </div>
+</main>
+
+<div th:replace="~{fragmentos :: pie}"></div>
+
+</body>
+</html>
