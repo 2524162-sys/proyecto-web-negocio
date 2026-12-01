@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C&amp;G Beauty Studio | Estudio de belleza en Ulloa, Heredia</title>
+    <meta name="description" content="Uñas, pedicura, pestañas, cejas, faciales y masajes en Ulloa, Heredia, Costa Rica.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="assets/logo.jpeg">
+</head>
+<body>
+
+    <!-- ID: contenedor estructural único (solo hay un encabezado) -->
+    <header id="header-principal">
+        <a class="marca" href="#presentacion">
+            <img class="marca-logo" src="assets/logo.jpeg" alt="Logo de C&amp;G Beauty Studio">
+            <span class="marca-nombre">C&amp;G <em>Beauty Studio</em></span>
+        </a>
+        <nav class="menu">
+            <a class="menu-enlace" href="#presentacion">Inicio</a>
+            <a class="menu-enlace" href="#servicios">Servicios</a>
+            <a class="menu-enlace" href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <!-- ID: contenedor estructural único del contenido principal -->
+    <main id="main-container">
+
+        <!-- ===== Presentación ===== -->
+        <section id="presentacion" class="seccion seccion-presentacion">
+            <img class="logo-grande" src="assets/logo.jpeg" alt="Logo de C&amp;G Beauty Studio">
+            <h1 class="titulo-principal">C&amp;G Beauty Studio</h1>
+            <p class="texto-destacado">Tu momento de belleza, con amor y detalle 🎀</p>
+            <p class="texto">
+                Somos un estudio de belleza en Ulloa, Heredia, dedicado al cuidado de tus uñas,
+                pies, pestañas, cejas y piel. Cada servicio se realiza con productos de calidad
+                y mucha atención a los detalles.
+            </p>
+            <div class="grupo-botones">
+                <a class="boton boton-principal" href="#servicios">Ver servicios</a>
+                <a class="boton boton-secundario" href="https://wa.me/50687309582" target="_blank" rel="noopener">Agendar por WhatsApp</a>
+            </div>
+        </section>
+
+        <!-- ===== Servicios ===== -->
+        <section id="servicios" class="seccion">
+            <h2 class="titulo-seccion">Nuestros servicios</h2>
+            <p class="texto texto-centrado">Elige el cuidado que más te guste ♡</p>
+
+            <div class="cuadricula">
+                <!-- .tarjeta es una CLASE porque se repite en cada servicio -->
+                <article class="tarjeta">
+                    <span class="tarjeta-icono">💅</span>
+                    <h3 class="tarjeta-titulo">Uñas</h3>
+                    <ul class="lista">
+                        <li>Gel X</li>
+                        <li>Semipermanente</li>
+                        <li>Nivelaciones</li>
+                    </ul>
+                </article>
+
+                <article class="tarjeta">
+                    <span class="tarjeta-icono">🦶</span>
+                    <h3 class="tarjeta-titulo">Pies</h3>
+                    <ul class="lista">
+                        <li>Pedicura</li>
+                        <li>Esmaltado en pies</li>
+                        <li>Pedicura clínica</li>
+                        <li>Pedispa</li>
+                    </ul>
+                </article>
+
+                <article class="tarjeta">
+                    <span class="tarjeta-icono">👁️</span>
+                    <h3 class="tarjeta-titulo">Pestañas</h3>
+                    <ul class="lista">
+                        <li>Punto por punto</li>
+                        <li>Pelo a pelo</li>
+                        <li>Volumen hawaiano</li>
+                        <li>Efecto anime</li>
+                        <li>Clásicas</li>
+                    </ul>
+                </article>
+
+                <article class="tarjeta">
+                    <span class="tarjeta-icono">✨</span>
+                    <h3 class="tarjeta-titulo">Cejas</h3>
+                    <p class="texto">Diseño y cuidado de cejas para resaltar tu mirada.</p>
+                </article>
+
+                <article class="tarjeta">
+                    <span class="tarjeta-icono">🌸</span>
+                    <h3 class="tarjeta-titulo">Faciales</h3>
+                    <p class="texto">Tratamientos para limpiar, hidratar y consentir tu piel.</p>
+                </article>
+
+                <article class="tarjeta">
+                    <span class="tarjeta-icono">💆‍♀️</span>
+                    <h3 class="tarjeta-titulo">Masajes</h3>
+                    <p class="texto">Un momento de relajación para cuerpo y mente.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===== Contacto ===== -->
+        <section id="contacto" class="seccion">
+            <h2 class="titulo-seccion">Contacto</h2>
+            <div class="cuadricula cuadricula-contacto">
+                <article class="tarjeta tarjeta-contacto">
+                    <span class="tarjeta-icono">📍</span>
+                    <h3 class="tarjeta-titulo">Ubicación</h3>
+                    <p class="texto">Ulloa, Heredia, Costa Rica</p>
+                </article>
+                <article class="tarjeta tarjeta-contacto">
+                    <span class="tarjeta-icono">📱</span>
+                    <h3 class="tarjeta-titulo">WhatsApp</h3>
+                    <p class="texto"><a class="enlace" href="https://wa.me/50687309582" target="_blank" rel="noopener">+506 8730 9582</a></p>
+                </article>
+                <article class="tarjeta tarjeta-contacto">
+                    <span class="tarjeta-icono">🗓️</span>
+                    <h3 class="tarjeta-titulo">Horario</h3>
+                    <p class="texto">Atención con cita previa</p>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ID: contenedor estructural único (solo hay un pie de página) -->
+    <footer id="footer-principal">
+        <p class="texto-pie">© C&amp;G Beauty Studio · Dueña: Oreana Kayna Cordero Gamboa</p>
+    </footer>
+
+</body>
+</html>

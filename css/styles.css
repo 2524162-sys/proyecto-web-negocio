@@ -1,0 +1,269 @@
+/* =========================================================
+   C&G Beauty Studio — Hoja de estilos principal
+   Regla del proyecto:
+   - #id  → SOLO contenedores estructurales únicos
+            (#header-principal, #main-container, #footer-principal)
+   - .clase → todo lo que se repite o se reutiliza
+              (botones, tarjetas, títulos, textos, listas)
+   ========================================================= */
+
+/* ===== Paleta de colores (identidad visual coquette) ===== */
+:root {
+    --rosa-claro: #fff0f5;   /* fondo general */
+    --rosa: #f8c8dc;         /* bordes y detalles */
+    --rosa-fuerte: #e88aad;  /* botones */
+    --fucsia: #e0177a;       /* destellos del logo */
+    --vino: #8c3b5a;         /* títulos */
+    --crema: #fffaf7;        /* tarjetas */
+    --texto: #5a3e4b;        /* texto general */
+}
+
+/* ===== Base ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: var(--rosa-claro);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+/* =========================================================
+   CONTENEDORES ESTRUCTURALES ÚNICOS (#id)
+   ========================================================= */
+
+#header-principal {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 24px;
+    background: var(--crema);
+    border-bottom: 2px dashed var(--rosa);
+}
+
+#main-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+#footer-principal {
+    text-align: center;
+    padding: 24px 16px;
+    background: var(--crema);
+    border-top: 2px dashed var(--rosa);
+}
+
+/* =========================================================
+   COMPONENTES REUTILIZABLES (.clase)
+   ========================================================= */
+
+/* ----- Marca y menú ----- */
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.marca-logo {
+    width: 56px;
+    height: 56px;
+    padding: 8px;
+    /* círculo blanco de fondo sin recortar el logo */
+    background: radial-gradient(circle closest-side, white 99%, transparent 100%);
+    filter: drop-shadow(0 2px 6px rgba(232, 138, 173, .45));
+}
+
+.marca-nombre {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--vino);
+}
+
+.menu {
+    display: flex;
+    gap: 20px;
+}
+
+.menu-enlace {
+    color: var(--texto);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.menu-enlace:hover {
+    color: var(--fucsia);
+}
+
+/* ----- Secciones y textos ----- */
+.seccion {
+    padding: 56px 0 24px;
+}
+
+.seccion-presentacion {
+    text-align: center;
+}
+
+.logo-grande {
+    width: min(260px, 70vw);
+    padding: 40px;
+    /* círculo blanco de fondo sin recortar el logo */
+    background: radial-gradient(circle closest-side, white 99%, transparent 100%);
+    filter: drop-shadow(0 8px 20px rgba(232, 138, 173, .45));
+}
+
+.titulo-principal,
+.titulo-seccion,
+.tarjeta-titulo {
+    font-family: 'Playfair Display', serif;
+    color: var(--vino);
+}
+
+.titulo-principal {
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    margin-top: 12px;
+}
+
+.titulo-seccion {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+.texto {
+    font-size: 1rem;
+}
+
+.texto-centrado {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.texto-destacado {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 6px 0 14px;
+}
+
+.seccion-presentacion .texto {
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+/* ----- Botones ----- */
+.grupo-botones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.boton {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 999px;
+    border: 2px solid var(--rosa-fuerte);
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform .15s, background .15s;
+}
+
+.boton:hover {
+    transform: translateY(-2px);
+}
+
+.boton-principal {
+    background: var(--rosa-fuerte);
+    color: white;
+}
+
+.boton-principal:hover {
+    background: var(--vino);
+    border-color: var(--vino);
+}
+
+.boton-secundario {
+    background: transparent;
+    color: var(--vino);
+}
+
+.boton-secundario:hover {
+    background: var(--rosa);
+}
+
+/* ----- Tarjetas ----- */
+.cuadricula {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+.tarjeta {
+    background: var(--crema);
+    border: 2px solid var(--rosa);
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: 0 6px 18px rgba(232, 138, 173, .15);
+    transition: transform .15s, border-color .15s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-4px);
+    border-color: var(--rosa-fuerte);
+}
+
+.tarjeta-icono {
+    font-size: 2rem;
+}
+
+.tarjeta-titulo {
+    font-size: 1.35rem;
+    margin: 6px 0 8px;
+}
+
+.tarjeta-contacto {
+    text-align: center;
+}
+
+.lista {
+    padding-left: 20px;
+}
+
+.lista li::marker {
+    color: var(--fucsia);
+}
+
+.enlace {
+    color: var(--vino);
+    font-weight: 600;
+}
+
+.texto-pie {
+    font-size: .9rem;
+}
+
+/* ----- Celular ----- */
+@media (max-width: 600px) {
+    #header-principal {
+        justify-content: center;
+    }
+
+    .menu {
+        gap: 14px;
+    }
+}
